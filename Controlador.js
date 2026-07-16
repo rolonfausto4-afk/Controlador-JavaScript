@@ -1,5 +1,10 @@
+// export default class Api__model
+//export class Api__model from "./cliente_modelo"
+
+const ApiModel = new Api__model()
+
 function hacerBucle (){
-    for(let i = 0; i<10000; i++){
+    for(let i = 0; i<100; i++){
         console.log(i);
     };
 };
@@ -19,12 +24,6 @@ const boton = document.getElementById("Boton__registrar");
 console.log(boton);
 
 boton.addEventListener("click" , ()=>{
-    const infoStorage = localStorage.getItem("cliente");
-    console.log(infoStorage);
-
-    localStorage.setItem("infoCliente", JSON.stringify(infoCliente));
-    localStorage.setItem("infoToken" , JSON.stringify([]));
-    localStorage.setItem("infoApi" , JSON.stringify([]));
-    localStorage.setItem("infoProducto" , JSON.stringify([]));
-    hacerSaludo()
+    ApiModel.guardar_cliente("InfoCliente", infoCliente)
+    ApiModel.imprimirLista("InfoCliente")
 });
