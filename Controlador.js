@@ -1,29 +1,30 @@
-// export default class Api__model
-//export class Api__model from "./cliente_modelo"
+import { ApiModel } from "./Modelo_API.js";
+import { UsuarioModel } from "./Modelo_cliente.js";
 
-const ApiModel = new Api__model()
+const ObjApiModel = new ApiModel();//instanceo la api
 
-function hacerBucle (){
-    for(let i = 0; i<100; i++){
-        console.log(i);
-    };
-};
+const CamposTexto = document.querySelectorAll("input"); //selecciono los campos
+const Form = document.querySelector("form")//selecciono el formulario
 
-async function hacerSaludo (){
-    const info = await hacerBucle(); //almacenar la respuesta esperada en una variable
-    console.log("Hello World...")
-};
+const boton = document.getElementById("Boton__registrar");//selecciono el boton 
 
-const infoCliente= {
-    "nombre" : "Nelson",
-    "apellido" : "Rincon",
-    "rol" : "Vendedor"
-};
 
-const boton = document.getElementById("Boton__registrar");
-console.log(boton);
+boton.addEventListener("click", (e) => {
+    e.preventDefault(); //quito funciones predeterminadas que tenga el usuario
 
-boton.addEventListener("click" , ()=>{
-    ApiModel.guardar_cliente("InfoCliente", infoCliente)
-    ApiModel.imprimirLista("InfoCliente")
+    const ObjUsuario = new UsuarioModel(
+        CamposTexto[0].value,
+        CamposTexto[1].value,
+        CamposTexto[2].value
+    ); //guardo en cada como argunmento en cada parametro relacionado al cliente el campo asignado a este 
+
+    if(ObjUsuario.ValidarNombre() && !ObjApiModel.VerificarClienteDuplicado(ObjUsuario)){
+        ObjApiModel.GuardarCliente(ObjUsuario);
+
+        ObjUsuario.SaludoUsuario()
+    }else{
+        alert("cliente ya puesto / nombre demasiado corto")
+    }
+
+    Form.reset()
 });
